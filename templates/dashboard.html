@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+  <meta charset="UTF-8">
+  <title>Dashboard Student</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <nav class="inceput">
+    <a href="{{ url_for('index') }}">Home</a>
+    <a href="{{ url_for('prima_zi') }}">Activități</a>
+    <a href="{{ url_for('contact') }}">Contact</a>
+    <form action="{{ url_for('logout') }}" method="get" style="display: inline;">
+      <button type="submit">Delogare</button>
+    </form>
+  </nav>
+
+  <h1 class="titlu_about">Salut, {{ nume }} {{ prenume }}!</h1>
+
+  <p class="descriere">📝 Aici vei găsi activitățile tale, informații utile și resurse:<br>
+      📅 Calendarul activităților din program<br>
+      💬 Mesaje și notificări de la mentori<br>
+   
+  </p>
+</body>
+</html>

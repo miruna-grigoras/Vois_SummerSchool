@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+  <meta charset="UTF-8">
+  <title>Înscriere VOIS</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  <link rel="icon" href="{{ url_for('static', filename='img/vodafone.png') }}">
+</head>
+<body>
+  <nav class="inceput">
+    <a href="{{ url_for('index') }}">Home</a>
+    <a href="{{ url_for('about') }}">About</a>
+    <a href="{{ url_for('prima_zi') }}">Prima zi</a>
+    <a href="{{ url_for('contact') }}">Contact</a>
+  </nav>
+
+<form method="POST" action="{{ url_for('profesor') }}" class="formular">
+
+    <label>Nume:</label>
+    <input type="text" name="nume" required>
+
+    <label>Prenume:</label>
+    <input type="text" name="prenume" required>
+
+    <label>Email:</label>
+    <input type="email" name="email" required>
+    
+    <label>Parola profesor:</label>
+    <input type="text" name="parola" required>
+
+    <button type="submit">Autentifică-te</button>
+  </form>
+
+  {% if eroare %}
+  <script>
+    window.onload = function() {
+      alert("{{ eroare }}");
+    };
+  </script>
+  {% endif %}
+</body>
+</html>

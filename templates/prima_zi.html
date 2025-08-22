@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+<title>Prima zi</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+<link rel="icon" href="{{ url_for('static', filename='img/vodafone.png') }}">
+</head>
+<body>
+ <nav class="inceput">
+ <a href="{{ url_for('index') }}">Home</a>
+    <a href="{{ url_for('about') }}">About</a>
+    <a href="{{ url_for('prima_zi') }}">Prima zi</a>
+    <a href="{{ url_for('contact') }}">Contact</a>
+  </nav> 
+
+  <p class="descriere">Școala noastră de vară în Inginerie este în plină desfășurare și este o adevărată experiență de neuitat!<br>
+      În următoarele două luni, 30 de studenți talentați vor:<br>
+Pune în aplicare cunoștințele prin sesiuni practice și un proiect final în echipă<br>
+Fi inspirați de echipa noastră locală de tehnologie și vor construi conexiuni valoroase<br>
+Explora dezvoltarea software, arhitectura & designul, DevOps, metode agile și QA<br>
+Două luni care le-ar putea deschide chiar drumul spre o carieră la VOIS </p>
+   <div class="img_trenulet">
+      <img src="{{ url_for('static', filename='img/trenulet.jpg') }}" alt="Jocuri Vois">
+    </div>
+
+</body>
+</html>

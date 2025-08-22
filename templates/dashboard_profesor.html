@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Dashboard profesor</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  <link rel="icon" href="{{ url_for('static', filename='img/vodafone.png') }}">
+</head>
+
+<body class="container2">
+  <nav class="inceput"> 
+    <a href="{{ url_for('index') }}">Home</a>
+    <a href="{{ url_for('about') }}">About</a>
+    <a href="{{ url_for('prima_zi') }}">Prima zi</a>
+    <a href="{{ url_for('contact') }}">Contact</a>
+  </nav>    
+
+  <h2>📋 Studenți înregistrați</h2>
+  <table style="border-collapse: collapse; width: 80%; margin: auto;">
+    <tr style="background-color: #ddd;">
+      <th>Nume</th>
+      <th>Prenume</th>
+      <th>Email</th>
+      <th>Mesaj</th>
+    </tr>
+    {% for student in studenti %}
+    <tr>
+      <td>{{ student.nume }}</td>
+      <td>{{ student.prenume }}</td>
+      <td>{{ student.email }}</td>
+      <td>
+        <form method="POST" action="{{ url_for('trimite_mesaj') }}">
+          <input type="hidden" name="email_destinatar" value="{{ student.email }}">
+          <input type="text" name="mesaj" placeholder="Scrie mesaj..." required>
+          <button type="submit">Trimite</button>
+        </form>
+      </td>
+    </tr>
+    {% endfor %}
+  </table>
+
+  <h2>📥 Mesaje primite de la studenți</h2>
+  {% if mesaje_studenti %}
+    <table border="1" cellpadding="6" style="margin-top: 20px; width: 80%; margin-left: auto; margin-right: auto;">
+      <tr style="background-color: #ddd;">
+        <th>Student</th>
+        <th>Mesaj</th>
+        <th>Data</th>
+      </tr>
+      {% for m in mesaje_studenti %}
+      <tr>
+        <td>{{ m.nume_student }} {{ m.prenume_student }}</td>
+        <td>{{ m.mesaj }}</td>
+        <td>{{ m.data }}</td>
+      </tr>
+      {% endfor %}
+    </table>
+  {% else %}
+    <p style="text-align: center; margin-top: 20px;">Nu ai primit mesaje de la studenți.</p>
+  {% endif %}
+</body>
+</html>

@@ -1,0 +1,40 @@
+
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+  <meta charset="UTF-8">
+  <title>Dashboard Student</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <nav class="inceput">
+    <a href="{{ url_for('index') }}">Home</a>
+    <a href="{{ url_for('prima_zi') }}">Activități</a>
+    <a href="{{ url_for('contact') }}">Contact</a>
+    <form action="{{ url_for('logout') }}" method="get" style="display: inline;">
+      <button type="submit">Delogare</button>
+    </form>
+  </nav>
+
+
+
+<form method="POST" action="{{ url_for('login_profesor') }}" class="formular">
+  <label>Email:</label>
+  <input type="email" name="email" required>
+  <label>Parolă:</label>
+  <input type="password" name="parola" required>
+  <button type="submit">Autentificare Profesor</button>
+</form>
+
+{% if eroare %}
+<script>
+  window.onload = function() {
+    alert("{{ eroare }}");
+  };
+</script>
+{% endif %}
+
+
+</body>
+</html>
+

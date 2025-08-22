@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Prima zi</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  <link rel="icon" href="{{ url_for('static', filename='img/vodafone.png') }}">
+</head>
+<body>
+  <nav class="inceput">
+    <a href="{{ url_for('index') }}">Home</a>
+    <a href="{{ url_for('about') }}">About</a>
+    <a href="{{ url_for('prima_zi') }}">Prima zi</a>
+    <a href="{{ url_for('contact') }}">Contact</a>
+  </nav> 
+
+  <h1 class="titlu_about">Bine ai revenit, {{ nume }} {{ prenume }}!</h1>
+
+  <div style="text-align: right; padding: 10px;">
+    <form action="{{ url_for('logout') }}" method="get">
+      <button type="submit">Delogare</button>
+    </form>
+  </div>
+
+  <div style="text-align: center; margin-top: 30px;">
+    <a href="{{ url_for('dashboard') }}">
+      <button style="padding: 10px 20px;">Accesează Dashboard</button>
+    </a>
+  </div>
+
+  <h2>📨 Mesaje primite</h2>
+  {% if mesaje %}
+    <ul>
+      {% for mesaj in mesaje %}
+        <li>
+          <strong>De la: {{ mesaj.expeditor }}</strong><br>
+          {{ mesaj.mesaj }}<br>
+          <em>{{ mesaj.data }}</em>
+        </li>
+        <hr>
+      {% endfor %}
+    </ul>
+  {% else %}
+    <p>Nu ai mesaje deocamdată.</p>
+  {% endif %}
+
+  <h2>✉️ Trimite mesaj profesorului</h2>
+  <form method="POST" action="{{ url_for('mesaj_catre_profesor') }}">
+    <label for="email_profesor">Alege profesorul:</label>
+    <select name="email_profesor" required>
+      {% for p in profesori %}
+        <option value="{{ p.email }}">{{ p.nume }} {{ p.prenume }} ({{ p.email }})</option>
+      {% endfor %}
+    </select><br><br>
+    <textarea name="mesaj" placeholder="Scrie mesajul..." required></textarea><br>
+    <button type="submit">Trimite</button>
+  </form>
+</body>
+</html>

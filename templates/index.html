@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Scoala de vara VOIS 2025</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  <link rel="icon" href="{{ url_for('static', filename='img/vodafone.png') }}">
+</head>
+<body class="container">
+  <nav class="inceput">
+ <a href="{{ url_for('index') }}">Home</a>
+    <a href="{{ url_for('about') }}">About</a>
+    <a href="{{ url_for('prima_zi') }}">Prima zi</a>
+    <a href="{{ url_for('contact') }}">Contact</a>
+  </nav> 
+  <div class="logo">
+    <img src="{{ url_for('static', filename='img/vois.png') }}" alt="Logo">
+  </div>
+  <h1>Bine ati venit la Scoala de vara VOIS</h1>
+  <p class="text_initial">O experienta educationala unica</p>
+  <nav class="inscriere">
+    <a href="{{ url_for('formular') }}">Inscrie-te acum</a>
+  </nav>
+  <nav class="signup">
+    <a href="{{url_for('signup')}}">Sau logheaza-te aici</a>
+  </nav>
+</body>
+</html>

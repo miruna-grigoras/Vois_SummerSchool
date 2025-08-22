@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Înscriere VOIS</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  <link rel="icon" href="{{ url_for('static', filename='img/vodafone.png') }}">
+</head>
+<body>
+  <nav class="inceput">
+ <a href="{{ url_for('index') }}">Home</a>
+    <a href="{{ url_for('about') }}">About</a>
+    <a href="{{ url_for('prima_zi') }}">Prima zi</a>
+    <a href="{{ url_for('contact') }}">Contact</a>
+  </nav> 
+
+  <form method="POST" action="{{ url_for('inscrie') }}" class="formular">
+    <label>Nume:</label><br>
+    <input type="text" name="nume" required><br>
+    <label>Prenume:</label><br>
+    <input type="text" name="prenume" required><br>
+    <label>Email:</label><br>
+    <input type="email" name="email" required><br><br>
+    <button type="submit">Trimite</button>
+  </form>
+</body>
+</html>

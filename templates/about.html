@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Despre</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  <link rel="icon" href="{{ url_for('static', filename='img/vodafone.png') }}">
+</head>
+<body class="container1">
+  <nav class="inceput">
+   <a href="{{ url_for('index') }}">Home</a>
+    <a href="{{ url_for('about') }}">About</a>
+    <a href="{{ url_for('prima_zi') }}">Prima zi</a>
+    <a href="{{ url_for('contact') }}">Contact</a>
+  </nav>
+
+  <h1 class="titlu_about">Scoala de vara VOIS</h1>
+
+  <div class="layout_dublu">
+    <p class="descriere">
+     Alătură-te Școlii de Vară VOIS de Inginerie Software!<br>
+Ești gata să-ți duci abilitățile la nivelul următor? Vino alături de noi la Școala de Vară VOIS de Inginerie Software, în perioada 1 iulie – 29 august 2025, acolo unde nevoile reale de business întâlnesc mințile inovatoare!<br>
+Ce îți oferim<br>
+●Acces la workshopuri și seminarii exclusive<br>
+●Experiență practică pe proiecte reale<br>
+●Oportunități de networking cu experți din industrie<br>
+●Dezvoltare personală și profesională prin mentorat<br>
+●Certificat de participare care îți va îmbogăți CV-ul<br>
+●Vei participa la un proiect de grup captivant, alături de colegii tăi, axat pe provocări reale de business. Aplică toate cunoștințele dobândite pe parcursul Școlii de Vară și adu un impact concret!<br>
+Îți faci griji că nu vei ști cum să te orientezi în program? Nicio problemă! Vei avea alocat un buddy care te va ghida pas cu pas. Sprijin, mentorat și spirit de echipă – garantate!<br>
+Cerințe pentru înscriere<br>
+●Să fii student în anul 2 sau 3 la UNSTPB (ETTI, ACS, FILS)<br>
+●Familiaritate cu ciclul de viață al dezvoltării software<br>
+●Cunoștințe solide de cel puțin un limbaj de programare (preferabil Python)<br>
+●Abilități bune de comunicare și prezentare<br>
+●Dorință de a învăța lucruri noi și de a te perfecționa constant<br>
+●Organizare, structură, transparență și focus pe priorități<br>
+●Limba engleză – nivel fluent<br>
+Nu rata această oportunitate incredibilă de a crește, inova și colabora în cadrul Școlii de Vară VOIS de Inginerie Software. Fă un pas spre viitor alături de noi și descoperă-ți adevăratul potențial!</p>
+
+    </p>
+    <div class="img_vodafone">
+      <img src="{{ url_for('static', filename='img/we_can.png') }}" alt="Vodafone">
+    </div>
+  </div>
+</body>
+</html>
